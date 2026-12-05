@@ -29,40 +29,11 @@ html[data-theme="light"]{
     --bg-3: #f6f9fd;
     --bg-4: #ffffff;
 }
+* {margin: 0; padding: 0;box-sizing: border-box;}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+html{scroll-behavior: smooth;overflow-x: hidden;max-width: 100%;}
 
-html{
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-    max-width: 100%;
-}
-
-body{
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-    isolation: isolate;
-
-    background:
-        radial-gradient(circle at top,
-            var(--bg-1) 0%,
-            var(--bg-2) 20%,
-            var(--bg-3) 55%,
-            var(--bg-4) 100%);
-
-    transition: background .4s ease;
-
-    font-family: system-ui,
-        -apple-system, BlinkMacSystemFont,
-        'Segoe UI', Roboto, Oxygen, Ubuntu,
-        Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
-
+body{min-height: 100vh;overflow-x: hidden;position: relative;isolation: isolate;background:radial-gradient(circle at top,var(--bg-1) 0%,var(--bg-2) 20%,var(--bg-3) 55%,var(--bg-4) 100%);transition: background .4s ease;font-family: system-ui,-apple-system, BlinkMacSystemFont,'Segoe UI', Roboto, Oxygen, Ubuntu,Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;}
 /* ---------- futuristic checkered floor ---------- */
 .floor-wrap{
     position: fixed;
@@ -81,19 +52,6 @@ body{
 }
 
 /* horizon glow where the floor meets the void */
-.floor-wrap::before{
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 10%;
-    right: 10%;
-    height: 2px;
-
-    background: linear-gradient(to right, transparent, var(--cyan), transparent);
-    box-shadow: 0 0 30px 4px var(--blue-glow);
-    opacity: .55;
-}
-
 .floor{
     position: absolute;
     top: 0;
@@ -104,21 +62,33 @@ body{
     transform-origin: 50% 0%;
     transform: translateX(-50%) rotateX(65deg);
 
+    opacity: 0.55;
+    filter: drop-shadow(0 0 6px var(--blue-glow));
+
+    overflow: hidden;
+}
+
+.floor::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+
     background-color: rgba(15, 112, 239, 0.05);
     background-image:
         linear-gradient(var(--cyan) 1px, transparent 1px),
         linear-gradient(90deg, var(--cyan) 1px, transparent 1px);
     background-size: 100px 100px;
 
-    opacity: 0.55;
-    filter: drop-shadow(0 0 6px var(--blue-glow));
-
     animation: floorDrift 5s linear infinite;
 }
 
 @keyframes floorDrift{
-    from{ background-position: 0 0, 0 0; }
-    to{ background-position: 0 -100px, -100px 0; }
+    from{
+        transform: translate3d(0, 0, 0);
+    }
+    to{
+        transform: translate3d(-100px, -100px, 0);
+    }
 }
 
 /* thin ambient scanline for HUD feel */
@@ -727,13 +697,16 @@ html[data-theme="light"] .theme-toggle .icon-sun{
     display: inline-block;
 
     box-shadow: 0 0 10px #00ff66;
-    animation: pulse 1.5s infinite;
+    animation: pulse 1.5s ease-in-out infinite;
 }
 
 @keyframes pulse{
-    0%{ box-shadow: 0 0 5px #00ff66; }
-    50%{ box-shadow: 0 0 18px #00ff66; }
-    100%{ box-shadow: 0 0 5px #00ff66; }
+    0%, 100%{
+        opacity: 1;
+    }
+    50%{
+        opacity: .55;
+    }
 }
 
 .main-content{
@@ -820,17 +793,10 @@ html[data-theme="light"] .theme-toggle .icon-sun{
 
 .orbit-1{
     transform: rotate(18deg) scaleY(.32);
-    animation: spin 20s linear infinite;
 }
 
 .orbit-2{
     transform: rotate(-35deg) scaleY(.48);
-    animation: spin 28s linear infinite reverse;
-}
-
-@keyframes spin{
-    from{ box-shadow: 0 0 0 rgba(56, 182, 255, 0); }
-    to{ box-shadow: 0 0 0 rgba(56, 182, 255, 0); }
 }
 
 /* ---------- right label ---------- */
