@@ -206,7 +206,7 @@ Os relatórios completos estão em [`docs/relatorios/`](docs/relatorios/).
 | 🥇 | **Redução do JavaScript bloqueante** | TBT 1.410 → 250 ms (−82%) | O TBT é a métrica de maior peso na nota do Lighthouse (30%). Foi o principal responsável pelo salto de 74 para 92. |
 | 🥈 | **Animações com `transform`/`opacity`** | 2 → 0 animações não compostas | Menos *repaint* e menos trabalho na thread principal (5,2 → 3,1 s). |
 | 🥉 | **Priorização da imagem LCP + cadeia de requisições menor** | Insights de LCP e árvore de rede resolvidos | O navegador descobre e baixa o recurso principal mais cedo. |
-| 4 | **Imagens em WebP + lazy loading** | −31 KiB de economia pendente | Menos bytes no carregamento inicial. |
+| 4 | **A imagem foi convertida para o formato **WebP**, reduzindo seu tamanho em aproximadamente **31 KiB** e contribuindo para diminuir o volume de dados no carregamento inicial da página.
 | 5 | **Meta description** | SEO 91 → 100 | Não altera a performance, mas zerou as falhas de SEO. |
 
 ### Aprendizados
